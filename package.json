@@ -1,0 +1,23 @@
+{
+  "name": "carbon-footprint-and-supply-chain-tracker",
+  "version": "1.0.0",
+  "description": "AI-Powered Sustainability Platform & Supply Chain Carbon Tracker (College PBL Project)",
+  "scripts": {
+    "start": "python run.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && python app.py",
+    "build:frontend": "cd frontend && npm run build",
+    "migrate:mysql": "python migrate_to_mysql.py",
+    "test": "python -m unittest discover -s tests"
+  },
+  "keywords": [
+    "carbon-footprint",
+    "supply-chain",
+    "sustainability",
+    "ghg-protocol",
+    "ai-advisor",
+    "esg"
+  ],
+  "author": "College PBL Project",
+  "license": "MIT"
+}
