@@ -57,21 +57,28 @@ Set `DB_HOST`, `DB_PORT`, `DB_USER`, and `DB_PASSWORD` for your MySQL server. Ke
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install Flask Flask-Cors PyMySQL python-dotenv
+python -m pip install -r requirements.txt
 python run.py
 ```
 
 `run.py` initializes the schema and launches the app at `http://localhost:5000`. It does not create the database itself; create `ecopulse_ai` first. Schema or connection failures stop startup and are reported; there is no SQLite fallback. The initial business fixtures are inserted only when the database has no tables. Effective-dated sample factors are added idempotently.
 
-On the first launch, `run.py` builds `frontend\dist` using npm if it does not exist. Install Node.js and npm first. To develop the frontend separately:
+On the first launch, `run.py` builds `frontend\dist` using npm if it does not exist. Install Node.js and npm first. To run the backend and Vite frontend separately, open two PowerShell terminals from the project root.
 
 ```powershell
+# Terminal 1: Flask backend (connects to MySQL and initializes the schema)
+Set-Location backend
+python app.py
+```
+
+```powershell
+# Terminal 2: React + Vite frontend
 Set-Location frontend
 npm install
 npm run dev
 ```
 
-Run the Flask backend from another PowerShell window with the virtual environment activated and the project root as the working directory.
+Vite proxies `/api` requests to `http://127.0.0.1:5000`. Keep the backend terminal running while using the frontend at `http://localhost:5173`.
 
 ### 4. Verify
 

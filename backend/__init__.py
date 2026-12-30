@@ -1,0 +1,1 @@
+"""EcoPulse Flask backend package."""

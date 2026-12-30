@@ -114,8 +114,8 @@ export default function ProductLifecycleView({ onOpenAiWithPrompt }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: 'material_substitution',
-          original_material_id: Number(originalMaterialId),
-          alternative_material_id: Number(alternativeMaterialId),
+          original_material_id: Number(displayedOriginalMaterialId),
+          alternative_material_id: Number(displayedAlternativeMaterialId),
           weight_kg: Number(materialMassKg),
           production_volume: Number(selectedProduct.annual_production_volume)
         })

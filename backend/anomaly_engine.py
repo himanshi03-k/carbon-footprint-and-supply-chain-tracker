@@ -4,7 +4,11 @@ Scans selected supply-chain records for threshold outliers and missing fields.
 """
 
 from datetime import datetime, timedelta
-import database
+
+if __package__:
+    from . import database
+else:
+    import database
 
 
 def _run_anomaly_scan(conn):

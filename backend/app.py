@@ -8,11 +8,16 @@ import math
 from datetime import date
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
-from database import init_db, get_db
-import database
-import calc_engine
-import anomaly_engine
-import ai_advisor
+
+if __package__:
+    from . import ai_advisor, anomaly_engine, calc_engine, database
+    from .database import get_db, init_db
+else:
+    import ai_advisor
+    import anomaly_engine
+    import calc_engine
+    import database
+    from database import get_db, init_db
 
 DIST_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "dist"))
 app = Flask(__name__, static_folder=DIST_DIR if os.path.exists(DIST_DIR) else None, static_url_path="")

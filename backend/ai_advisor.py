@@ -2,8 +2,12 @@
 
 import re
 
-from database import get_db, get_emission_factor
-from calc_engine import simulate_modal_shift
+if __package__:
+    from .calc_engine import simulate_modal_shift
+    from .database import get_db, get_emission_factor
+else:
+    from calc_engine import simulate_modal_shift
+    from database import get_db, get_emission_factor
 
 
 def _number(value):
